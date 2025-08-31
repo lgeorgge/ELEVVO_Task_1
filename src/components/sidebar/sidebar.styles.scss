@@ -1,0 +1,150 @@
+// Color variables
+$emerald-primary: #10b981;
+$emerald-light: #34d399;
+$emerald-dark: #059669;
+$purple-primary: #8b5cf6;
+$purple-light: #a78bfa;
+$purple-dark: #7c3aed;
+$white: #ffffff;
+$gray-light: #f8fafc;
+$gray-medium: #64748b;
+$gray-dark: #334155;
+$black: #000000;
+
+// Sidebar overlay
+.sidebar-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0, 0, 0, 0.5);
+	z-index: 998;
+	animation: fadeIn 0.3s ease-in-out;
+}
+
+// Sidebar container
+.sidebar {
+	position: fixed;
+	top: 0;
+	left: -280px;
+	width: 280px;
+	height: 100vh;
+	background: linear-gradient(
+		180deg,
+		$purple-primary 0%,
+		$emerald-primary 100%
+	);
+	z-index: 999;
+	transition: left 0.3s ease-in-out;
+	box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+	display: flex;
+	flex-direction: column;
+
+	&.open {
+		left: 0;
+	}
+
+	// Sidebar header
+	.sidebar-header {
+		padding: 20px;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+		text-align: center;
+
+		h3 {
+			color: $white;
+			margin: 0;
+			font-size: 1.5rem;
+			font-weight: 600;
+		}
+	}
+
+	// Sidebar navigation
+	.sidebar-nav {
+		flex: 1;
+		padding: 20px 0;
+
+		.sidebar-link {
+			display: flex;
+			align-items: center;
+			padding: 15px 20px;
+			color: $white;
+			text-decoration: none;
+			transition: all 0.3s ease;
+			border-left: 3px solid transparent;
+
+			&:hover {
+				background-color: rgba(255, 255, 255, 0.1);
+				border-left-color: $emerald-light;
+				transform: translateX(5px);
+			}
+
+			&.active {
+				background-color: rgba(255, 255, 255, 0.2);
+				border-left-color: $emerald-light;
+			}
+
+			span:first-child {
+				font-size: 1.5rem;
+				margin-right: 12px;
+				width: 24px;
+				text-align: center;
+			}
+
+			span:last-child {
+				font-size: 1rem;
+				font-weight: 500;
+			}
+		}
+	}
+
+	// Sidebar footer
+	.sidebar-footer {
+		padding: 20px;
+		border-top: 1px solid rgba(255, 255, 255, 0.1);
+		text-align: center;
+
+		p {
+			color: rgba(255, 255, 255, 0.7);
+			margin: 0;
+			font-size: 0.875rem;
+		}
+	}
+}
+
+// Animation keyframes
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+// Responsive design
+@media (max-width: 768px) {
+	.sidebar {
+		width: 260px;
+		left: -260px;
+	}
+}
+
+@media (max-width: 480px) {
+	.sidebar {
+		width: 240px;
+		left: -240px;
+
+		.sidebar-header h3 {
+			font-size: 1.25rem;
+		}
+
+		.sidebar-nav .sidebar-link {
+			padding: 12px 15px;
+
+			span:last-child {
+				font-size: 0.9rem;
+			}
+		}
+	}
+}
